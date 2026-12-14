@@ -1,7 +1,6 @@
 ---
 import { Badge, badgeVariants, Card, CardContent, cn } from '@chirag127/oriz-shell';
 import Breadcrumbs from '@chirag127/oriz-shell/Breadcrumbs.astro';
-import PostCard from '~/components/PostCard.astro';
 import { MDX_COMPONENTS } from '~/components/mdx/components';
 import { getRelatedPosts, type PostRecord } from '~/lib/content';
 import { articleLd, breadcrumbLd, faqLd } from '~/lib/jsonld';
@@ -18,9 +17,8 @@ interface Props {
 const { post } = Astro.props;
 const category = getCategory(post.category);
 const sub = getSubcategory(post.category, post.subcategory);
-const { Content } = await loadPostModule(post.filePath);
+const { Content, frontmatter, getHeadings } = await loadPostModule(post.filePath);
 const related = getRelatedPosts(post, 3);
-const hasSources = post.headings.some((h) => h.depth === 2 && /^sources$/i.test(h.text));
 const crumbs = [
   ...ROOT_CRUMBS,
   ...(category ? [{ label: category.shortTitle, href: withBase(categoryHref(category.slug)) }] : []),
@@ -33,9 +31,13 @@ const jsonLd = [
   breadcrumbLd(crumbs.map((c) => ({ name: c.label, url: c.href.startsWith('http') ? c.href : new URL(c.href, 'https://oriz.in').href }))),
   ...(post.faqs.length > 0 ? [faqLd(post.faqs)] : []),
 ];
-const toc = post.headings.filter((h) => h.depth === 2).map((h) => ({ id: h.id, label: h.text }));
+const headings = getHeadings().filter((h) => h.depth >= 2 && h.depth <= 4);
+const toc = headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, label: h.text }));
+const checklist = Array.isArray(frontmatter?.checklist) ? (frontmatter.checklist as string[]) : [];
+const checklistTitle = typeof frontmatter?.checklistTitle === 'string' ? frontmatter.checklistTitle : undefined;
+const relatedLinks = related.map((r) => ({ title: r.title, href: withBase(postHref(r.slug)), description: r.description }));
 ---
-<BaseLayout title={post.title} description={post.description} jsonLd={jsonLd} toc={toc}>
+<BaseLayout title={post.title} description={post.description} jsonLd={jsonLd} toc={toc} summary={post.tldr} summaryTitle="TL;DR" checklist={checklist} checklistTitle={checklistTitle} sources={post.sources} related={relatedLinks}>
   <article data-pagefind-body class="min-w-0 max-w-4xl">
     <Breadcrumbs items={crumbs} />
     <header class="space-y-3">
@@ -48,16 +50,12 @@ const toc = post.headings.filter((h) => h.depth === 2).map((h) => ({ id: h.id, l
       <p class="text-lg text-muted-foreground">{post.description}</p>
       <p class="text-sm text-muted-foreground" data-pagefind-ignore="all">{post.author} · {post.readingMinutes} min read · Updated <time datetime={post.updated}>{post.updated}</time>, facts checked <time datetime={post.lastChecked}>{post.lastChecked}</time></p>
     </header>
-    <section aria-labelledby="tldr-heading" class="mt-6 rounded-lg border-l-4 border-primary bg-muted p-4">
-      <h2 id="tldr-heading" class="mb-1 text-sm font-semibold uppercase tracking-wide">TL;DR</h2>
-      <p>{post.tldr}</p>
-    </section>
-    {post.headings.length > 0 && (
+    {headings.length > 0 && (
       <details open data-pagefind-ignore="all" class="my-6 rounded-lg border bg-card p-4">
         <summary class="cursor-pointer text-sm font-semibold">Table of contents</summary>
         <nav aria-label="In-page table of contents" class="mt-3">
           <ol class="space-y-1.5 text-sm">
-            {post.headings.map((h) => <li class:list={[h.depth === 3 && 'pl-4', h.depth === 4 && 'pl-8']}><a href={`#${h.id}`} class="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{h.text}</a></li>)}
+            {headings.map((h) => <li class:list={[h.depth === 3 && 'pl-4', h.depth === 4 && 'pl-8']}><a href={`#${h.slug}`} class="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">{h.text}</a></li>)}
           </ol>
         </nav>
       </details>
@@ -65,31 +63,15 @@ const toc = post.headings.filter((h) => h.depth === 2).map((h) => ({ id: h.id, l
     <div class="prose prose-neutral max-w-none dark:prose-invert prose-headings:scroll-mt-4 prose-a:underline-offset-4">
       <Content components={MDX_COMPONENTS} />
     </div>
-    {!hasSources && post.sources.length > 0 && (
-      <section class="mt-10">
-        <h2 class="text-xl font-semibold">Sources</h2>
-        <ul class="mt-3 list-disc space-y-1 pl-5">
-          {post.sources.map((s) => <li><a href={s} rel="noopener noreferrer" target="_blank" class="break-all underline">{s}</a></li>)}
-        </ul>
-      </section>
-    )}
     {post.ymyl && (
       <aside data-pagefind-ignore="all" class="mt-10">
         <Card size="sm">
           <CardContent>
             <p class="font-semibold">About the author and this guide</p>
-            <p class="text-muted-foreground">Written by {post.author}. He is not a SEBI-registered investment adviser and this is not investment advice. Facts were checked against the official sources listed above on {post.lastChecked}. Rules change, so check those sources before you act.</p>
+            <p class="text-muted-foreground">Written by {post.author}. He is not a SEBI-registered investment adviser and this is not investment advice. Facts were checked against the official sources listed in the Sources section on {post.lastChecked}. Rules change, so check those sources before you act.</p>
           </CardContent>
         </Card>
       </aside>
-    )}
-    {related.length > 0 && (
-      <section data-pagefind-ignore="all" class="mt-12 border-t pt-8" aria-labelledby="related-heading">
-        <h2 id="related-heading" class="mb-4 text-xl font-semibold">Related guides</h2>
-        <ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))]">
-          {related.map((r) => <li><PostCard post={r} /></li>)}
-        </ul>
-      </section>
     )}
   </article>
 </BaseLayout>

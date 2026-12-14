@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content'
 import { badgeVariants } from '@chirag127/oriz-shell/ui/badge'
-import { Card, CardContent, CardTitle, CardHeader } from '@chirag127/oriz-shell/ui/card'
 import Callout from '@/components/Callout.astro'
 import Chart from '@/components/Chart.astro'
 import Mermaid from '@/components/Mermaid.astro'
@@ -31,14 +30,6 @@ const meta = await allMeta()
 const view = resolvePath(segments, new Set(meta.map((p) => p.slug)))
 if (!view) throw new Error(`No view for ${Astro.params.path}`)
 
-const hostOf = (url: string): string => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '')
-  } catch {
-    return url
-  }
-}
-
 let title: string | undefined
 let description: string | undefined
 let jsonLd: Record<string, unknown>[] = []
@@ -66,6 +57,16 @@ const faq = data?.faq ?? []
 const minutes = post ? estimateReadingMinutes(post.body ?? '') : 0
 const metaItem = data ? meta.find((m) => m.slug === data.slug) : undefined
 const related = metaItem ? relatedPosts(metaItem, meta, 4) : []
+const guide: Record<string, unknown> = data
+  ? {
+      summary: data.tldr,
+      summaryTitle: 'In short',
+      checklist: Array.isArray(rendered?.remarkPluginFrontmatter?.checklist) ? rendered.remarkPluginFrontmatter.checklist : [],
+      checklistTitle: rendered?.remarkPluginFrontmatter?.checklistTitle,
+      sources: data.sources,
+      related: related.map((r) => ({ title: r.title, href: withBase(postHref(r.slug)), description: r.description })),
+    }
+  : {}
 const pillar = metaItem && data?.type === 'supporting' ? pillarFor(metaItem, meta) : undefined
 
 // Listing view data
@@ -116,7 +117,7 @@ if (view.kind === 'post' && data) {
 }
 const components = { Callout, Chart, Mermaid, NotAdvice, Term, ToolLink }
 ---
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd} {...guide}>
   <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
     <TopicSidebar category={sidebar.category} subcategory={sidebar.subcategory} toc={sidebar.toc} />
     <article class="min-w-0 flex-1">
@@ -151,13 +152,6 @@ const components = { Callout, Chart, Mermaid, NotAdvice, Term, ToolLink }
             </p>
           </header>
 
-          <section aria-label="In short" class="my-6">
-            <Card size="sm" className="bg-muted/50">
-              <CardHeader><CardTitle className="text-base font-semibold"><h2>In short</h2></CardTitle></CardHeader>
-              <CardContent><p class="leading-relaxed">{data.tldr}</p></CardContent>
-            </Card>
-          </section>
-
           {pillar && (
             <p class="mb-6 text-sm">
               Part of the complete guide:{' '}
@@ -183,25 +177,6 @@ const components = { Callout, Chart, Mermaid, NotAdvice, Term, ToolLink }
             </section>
           )}
 
-          <section aria-labelledby="sources" class="mt-10">
-            <h2 id="sources" class="text-xl font-semibold">Sources</h2>
-            <p class="mt-1 text-sm text-muted-foreground">Checked on <time datetime={data.lastChecked}>{formatIsoDate(data.lastChecked)}</time>.</p>
-            <ol class="mt-3 list-decimal space-y-1 ps-6 text-sm">
-              {data.sources.map((source) => (
-                <li class="break-words">
-                  <a class="underline underline-offset-4" href={source} rel="noopener">{hostOf(source)}</a>
-                  <span class="text-muted-foreground"> {source.replace(/^https?:\/\/(www\.)?/, '').slice(0, 90)}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {related.length > 0 && (
-            <section aria-labelledby="related" class="mt-10">
-              <h2 id="related" class="mb-4 text-xl font-semibold">Related guides</h2>
-              <PostList posts={related} />
-            </section>
-          )}
         </>
       )}
 

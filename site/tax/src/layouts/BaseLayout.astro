@@ -7,6 +7,8 @@ import { withBase } from '@/lib/url'
 
 interface Props {
   summary?: string;
+  summaryTitle?: string;
+  checklistTitle?: string;
   checklist?: readonly string[];
   sources?: readonly (string | { label: string; href: string })[];
   related?: readonly { title: string; href: string; description?: string }[];
@@ -28,6 +30,8 @@ const more = [
 ]
 const guide = {
   summary: Astro.props.summary,
+  summaryTitle: Astro.props.summaryTitle,
+  checklistTitle: Astro.props.checklistTitle,
   checklist: Astro.props.checklist,
   sources: Astro.props.sources,
   related: Astro.props.related,
