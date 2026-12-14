@@ -49,7 +49,7 @@ const TOOL_CATALOG: Readonly<Record<string, ToolMeta>> = {
     title: 'Extract Text from PDF (CAS Reader)',
     description:
       'Read password-protected CAS or financial PDFs locally in your browser — files never leave your device.',
-    href: 'https://oriz.in/pdf/extract-text/',
+    href: 'https://oriz.in/tools/files/pdf-to-text/',
     appLabel: 'Oriz Documents',
   },
 };
