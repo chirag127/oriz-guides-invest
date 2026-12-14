@@ -1,14 +1,16 @@
 ---
 import '~/styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
+import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
 import InvestSidebar from '~/components/InvestSidebar.astro';
 import { withBase } from '~/lib/routes';
 import { SITE } from '~/lib/seo';
 import { TOOL_LIST } from '~/lib/tools';
 
 interface Props {
+  summary?: string;
+  checklist?: readonly string[];
+  sources?: readonly (string | { label: string; href: string })[];
+  related?: readonly { title: string; href: string; description?: string }[];
   title?: string;
   description?: string;
   noindex?: boolean;
@@ -26,18 +28,43 @@ const more = [
   { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-invest' },
 ];
 const ogImage = new URL(withBase(`/${SITE.defaultOgImage}`), Astro.site ?? SITE.url).href;
+const guide = {
+  summary: Astro.props.summary,
+  checklist: Astro.props.checklist,
+  sources: Astro.props.sources,
+  related: Astro.props.related,
+};
 ---
-<Base title={fullTitle} description={description} siteName={SITE.name} siteUrl="https://oriz.in" jsonLd={jsonLd} noindex={noindex}>
+<GuideLayout
+  title={fullTitle}
+  description={description}
+  siteName={SITE.name}
+  siteUrl="https://oriz.in"
+  jsonLd={jsonLd}
+  noindex={noindex}
+  name="Oriz Invest"
+  homeHref={withBase('/')}
+  badge="INV"
+  section="Invest"
+  nav={nav}
+  menu={TOOL_LIST}
+  blurb="Plain-language investing and personal finance guides for India, with global comparisons. Education only: no tips, no paid rankings."
+  sectionTitle="Invest"
+  links={nav}
+  topicsTitle="Free tools"
+  topics={TOOL_LIST.slice(0, 6)}
+  more={more}
+  credit="Not investment advice. The author is not a SEBI-registered investment adviser."
+  {...guide}
+>
   <link slot="head" rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
   <meta slot="head" property="og:image" content={ogImage} />
   <meta slot="head" property="og:locale" content={SITE.locale} />
   <meta slot="head" name="twitter:card" content="summary" />
-  <Header slot="header" name="Oriz Invest" homeHref={withBase('/')} badge="INV" section="Invest" nav={nav} tools={TOOL_LIST} allLabel="Invest home" />
   <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
     <InvestSidebar toc={toc} />
     <div class="min-w-0 flex-1">
       <slot />
     </div>
   </div>
-  <Footer slot="footer" name="Oriz Invest" blurb="Plain-language investing and personal finance guides for India, with global comparisons. Education only: no tips, no paid rankings." sectionTitle="Invest" links={nav} toolsTitle="Free tools" tools={TOOL_LIST.slice(0, 6)} more={more} credit="Not investment advice. The author is not a SEBI-registered investment adviser." />
-</Base>
+</GuideLayout>

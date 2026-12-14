@@ -1,13 +1,15 @@
 ---
 import '@/styles/global.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import GuideLayout from '@chirag127/oriz-shell/GuideLayout.astro';
 import { topicLinks } from '@/lib/nav'
 import { HUB } from '@/lib/taxonomy'
 import { withBase } from '@/lib/url'
 
 interface Props {
+  summary?: string;
+  checklist?: readonly string[];
+  sources?: readonly (string | { label: string; href: string })[];
+  related?: readonly { title: string; href: string; description?: string }[];
   title?: string
   description?: string
   noindex?: boolean
@@ -24,10 +26,35 @@ const more = [
   { label: 'Free money tools', href: 'https://oriz.in/money/' },
   { label: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-blog-tax' },
 ]
+const guide = {
+  summary: Astro.props.summary,
+  checklist: Astro.props.checklist,
+  sources: Astro.props.sources,
+  related: Astro.props.related,
+};
 ---
-<Base title={fullTitle} description={description} siteName={HUB.name} siteUrl="https://oriz.in/" jsonLd={jsonLd} noindex={noindex}>
+<GuideLayout
+  title={fullTitle}
+  description={description}
+  siteName={HUB.name}
+  siteUrl="https://oriz.in/"
+  jsonLd={jsonLd}
+  noindex={noindex}
+  name={HUB.name}
+  homeHref={withBase('/')}
+  badge="TAX"
+  section="Tax"
+  nav={nav}
+  menu={tools}
+  blurb={HUB.tagline}
+  sectionTitle="Tax"
+  links={nav}
+  topicsTitle="Tax topics"
+  topics={tools}
+  more={more}
+  credit="General information, not tax advice."
+  {...guide}
+>
   <link slot="head" rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-  <Header slot="header" name={HUB.name} homeHref={withBase('/')} badge="TAX" section="Tax" nav={nav} tools={tools} />
   <slot />
-  <Footer slot="footer" name={HUB.name} blurb={HUB.tagline} sectionTitle="Tax" links={nav} toolsTitle="Tax topics" tools={tools} more={more} credit="General information, not tax advice." />
-</Base>
+</GuideLayout>
