@@ -13,7 +13,7 @@ Tax guides at `oriz.in/blog/tax/`. Read `okf/index.md` first.
 ## Stack
 
 - Astro 7 static site, `base: "/blog/tax"`, MDX content collection (`src/content.config.ts`).
-- Shell and design tokens from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to ../oriz-kit/packages).
+- Shell and design tokens from `@chirag127/oriz-shell` and `@chirag127/oriz-design` (file: links to ../../../../../../../oriz-misc/subs/oriz-kit/packages).
 - Cloudflare Worker `oriz-blog-tax`, assets only, `assets.base_path: '/blog/tax'`. workers.dev only; Finalize adds oriz.in routes.
 
 ## Commands

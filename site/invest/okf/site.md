@@ -12,7 +12,7 @@ generated:
 ## Stack
 
 - Astro 7, `output: 'static'`, `base: '/blog/invest'`, `trailingSlash: 'always'`. Build with npm (not pnpm) on Windows: `npm install --legacy-peer-deps`.
-- Shell from `@chirag127/oriz-shell` (BaseLayout, Header, Footer, Breadcrumbs) and tokens from `@chirag127/oriz-design`, linked with `file:../oriz-kit/packages/...`. Page layouts: `src/layouts/`. Left sidebar: `src/components/InvestSidebar.astro` (categories, counts, on-page list).
+- Shell from `@chirag127/oriz-shell` (BaseLayout, Header, Footer, Breadcrumbs) and tokens from `@chirag127/oriz-design`, linked with `file:../../../../../../../oriz-misc/subs/oriz-kit/packages/...`. Page layouts: `src/layouts/`. Left sidebar: `src/components/InvestSidebar.astro` (categories, counts, on-page list).
 - MDX is compiled by `@astrojs/mdx`. Local remark plugins in `src/lib/remark.ts`: Mermaid fences to `<Mermaid>`, first use of each glossary term to `<GlossaryTerm>`. Frontmatter is validated with valibot in `src/lib/content.ts`; the build fails on a duplicate slug, unknown category or subcategory, or a reserved slug.
 - Repo location: `chirag127/oriz-blog-invest` is a submodule at `hubs/oriz-blog-invest/` in the blog umbrella `chirag127/oriz-guides`, which is mounted at `guides/` in `chirag127/oriz-root`. Nothing in the build reads paths outside this repo.
 

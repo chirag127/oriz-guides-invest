@@ -18,25 +18,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # Mirror the local tree: package.json links the kit seven levels up, at subs/oriz-misc/subs/oriz-kit.
       - uses: actions/checkout@v7
         with:
-          path: oriz-blog-tax
+          path: subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest
       - uses: actions/checkout@v7
         with:
           repository: chirag127/oriz-kit
-          path: oriz-kit
+          path: subs/oriz-misc/subs/oriz-kit
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.28.0
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - run: pnpm install --frozen-lockfile --filter "@chirag127/oriz-shell..." --filter "@chirag127/oriz-design..."
+        working-directory: subs/oriz-misc/subs/oriz-kit
+      - run: pnpm --filter "@chirag127/oriz-shell" build
+        working-directory: subs/oriz-misc/subs/oriz-kit
       - run: npm install --legacy-peer-deps
-        working-directory: oriz-blog-tax
+        working-directory: subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest/site/tax
       - run: npm run typecheck
-        working-directory: oriz-blog-tax
+        working-directory: subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest/site/tax
       - run: npm run lint
-        working-directory: oriz-blog-tax
+        working-directory: subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest/site/tax
       - run: npm test
-        working-directory: oriz-blog-tax
+        working-directory: subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest/site/tax
       - run: npm run build
-        working-directory: oriz-blog-tax
+        working-directory: subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest/site/tax
       - run: npm run check:budget
-        working-directory: oriz-blog-tax
+        working-directory: subs/oriz-read/subs/oriz-read-guides/subs/oriz-read-guides-invest/site/tax

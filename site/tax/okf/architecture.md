@@ -15,7 +15,7 @@ generated:
 - MDX through `@astrojs/mdx`. `src/content.config.ts` loads `content/**/*.mdx` with the frontmatter slug as entry id; `src/lib/schema.ts` is the contract.
 - Remark plugins: `remark-mermaid` (mermaid code blocks become `<Mermaid>`), `remark-glossary` (first use of a term becomes `<Term>`), `remark-base` (root-relative post links get the `/blog/tax` prefix).
 - Components for posts: `Callout`, `NotAdvice`, `ToolLink`, `Term` (native popover), `Mermaid` and `Chart` (React islands, `client:visible`, mermaid and recharts load on demand).
-- Tokens and CSS: `@chirag127/oriz-design/globals.css` through `src/styles/global.css`. Shell from `@chirag127/oriz-shell`. Both are `file:../oriz-kit/packages/...`, so oriz-kit must sit next to this repo.
+- Tokens and CSS: `@chirag127/oriz-design/globals.css` through `src/styles/global.css`. Shell from `@chirag127/oriz-shell`. Both are `file:../../../../../../../oriz-misc/subs/oriz-kit/packages/...`, so oriz-kit must sit next to this repo.
 
 ## Routes
 

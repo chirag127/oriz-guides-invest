@@ -14,7 +14,7 @@ Read `okf/index.md` first for content rules, frontmatter contract, migration sta
 ## Stack
 
 - Astro 7 static site (`output: 'static'`, `base: '/blog/invest'`, `trailingSlash: 'always'`), React islands for charts and Mermaid.
-- Look copied from oriz-finance: shared `@chirag127/oriz-shell` header, footer and breadcrumbs plus `@chirag127/oriz-design` tokens (`file:../oriz-kit/packages/...` links), left sidebar, 18px text, auto-fit card grid.
+- Look copied from oriz-finance: shared `@chirag127/oriz-shell` header, footer and breadcrumbs plus `@chirag127/oriz-design` tokens (`file:../../../../../../../oriz-misc/subs/oriz-kit/packages/...` links), left sidebar, 18px text, auto-fit card grid.
 - MDX compiled by `@astrojs/mdx` (custom Mermaid and glossary remark plugins in `src/lib/remark.ts`); components in `src/components/mdx/`.
 - Charts (Recharts) and Mermaid hydrate with `client:visible`; Pagefind search built in `scripts/postbuild.ts`.
 - Static-only Cloudflare Worker (`wrangler.jsonc`, `assets.directory: ./dist`, `base_path: /blog/invest`, file count limit < 19,000).
