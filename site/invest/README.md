@@ -24,4 +24,4 @@ Agent and content rules: `AGENTS.md` and `okf/index.md`.
 
 ## License
 
-MIT. Posts are general education, not investment advice.
+AGPL-3.0-or-later. Posts are general education, not investment advice.

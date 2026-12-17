@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "Oriz Invest blog hub: India-first personal finance and investing guides with global comparisons on oriz.in/blog/invest/.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": {
     "node": ">=22.14.0"

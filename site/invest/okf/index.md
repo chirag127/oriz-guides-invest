@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz invest blog knowledge
 description: Content layout, frontmatter contract, migration status and editorial decisions for the invest blog hub (oriz.in/blog/invest/).
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz invest blog knowledge

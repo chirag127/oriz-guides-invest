@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "description": "Oriz Tax Blog Hub (oriz.in/blog/tax/): India-first income tax under the Income-tax Act 2025, capital gains, TDS/TCS, ITR filing, NRI taxation, GST for individuals and global comparisons.",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": {
     "node": ">=22.14.0"
